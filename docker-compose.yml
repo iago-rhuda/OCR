@@ -1,0 +1,26 @@
+services:
+  # 1. O Banco de Dados
+  db:
+    image: postgres:15-alpine
+    container_name: ocr_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: receipt_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. Interface Visual para o Banco (Acesse em localhost:8080)
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

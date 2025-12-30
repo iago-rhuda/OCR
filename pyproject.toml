@@ -1,0 +1,32 @@
+[project]
+name = "ocr"
+version = "0.1.0"
+description = "OCR system for recognize and extract information from receipts."
+authors = [
+    {name = "Rhudá"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    # As dependências aparecerão aqui automaticamente depois que você rodar o comando add
+    "fastapi (>=0.128.0,<0.129.0)",
+    "uvicorn (>=0.40.0,<0.41.0)",
+    "python-multipart (>=0.0.21,<0.0.22)",
+    "opencv-python-headless (>=4.12.0.88,<5.0.0.0)",
+    "numpy (<2.3.0)",
+    "pydantic (>=2.12.5,<3.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)",
+    "pytesseract (>=0.3.13,<0.4.0)",
+    "instructor (>=1.13.0,<2.0.0)",
+    "ultralytics (>=8.3.243,<9.0.0)",
+    "sqlmodel (>=0.0.31,<0.0.32)",
+    "psycopg2-binary (>=2.9.11,<3.0.0)"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+# ADICIONE ISTO AQUI EMBAIXO:
+[tool.poetry]
+package-mode = false
